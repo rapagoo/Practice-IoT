@@ -7,9 +7,26 @@ Arduino와 STM32에 센서·액추에이터를 붙이고, 블루투스(HC-06)와
 - 보드: Arduino Uno, STM32 NUCLEO-F411RE, ESP8266(AT 명령), HC-06
 - 센서·장치: DHT11, CDS(조도), 가변저항, 버튼, LED, DC 모터·팬, 서보, RGB LED, I2C 문자 LCD
 - 환경: Arduino IDE, STM32CubeIDE, PlatformIO
-- 메시지 형식: 로그인 `[ID:PW]`, 이후 `[받는ID]명령@값` (예: `[HSR_SQL]SENSOR@조도@온도@습도`)
+- 메시지 형식: 로그인 `[ID:PW]`, 이후 `[받는ID]명령@값`
+  - 센서 값 응답: `[요청한ID]SENSOR@조도@온도@습도` (Qt 차트 탭이 받아 그림)
+  - DB 저장 요청: `[HSR_SQL]SETDB@...` (DB 담당 클라이언트가 받아 MariaDB에 저장)
 
 > KCCI 수업 실습을 따라 작성한 코드가 바탕입니다. Wi-Fi 이름과 비밀번호는 `YOUR_SSID` / `YOUR_PASSWORD`로 바꿔 두었습니다. Arduino 외부 라이브러리는 넣지 않았습니다. 강사 배포 코드는 `reference/`에 따로 두었고, IoT 서버는 [Practice-Linux](https://github.com/rapagoo/Practice-Linux)의 `reference/iot_socket`에 있습니다.
+
+## 필요한 Arduino 라이브러리
+
+Arduino IDE의 라이브러리 매니저에서 설치합니다. 버전은 실습할 때 쓴 것입니다.
+
+| 라이브러리 | 버전 | 쓰는 곳 |
+|---|---|---|
+| WiFiEsp (bportaluri) | 2.2.2 | `02_arduino_wifi` 전체 |
+| DHT sensor library (Adafruit) + Adafruit Unified Sensor | 1.4.7 / 1.1.15 | `wifi_client_v2`~`v4`, 블루투스 시계 |
+| TimerOne | 1.1.1 | `wifi_client_v2`~`v4` (주기 타이머) |
+| MsTimer2 | 1.1 | `bluetooth_arduino_clock_100msTimer_dcmotor_servo` |
+| Low-Power (Rocket Scream) | 1.81 | `interrupt_sensor_sleep*` |
+| LiquidCrystal_I2C | 2.0.0 | 블루투스 시계 (I2C 문자 LCD) |
+
+`SoftwareSerial`, `Servo`, `Wire`는 Arduino IDE에 기본으로 들어 있습니다.
 
 ## 실습 목록
 
