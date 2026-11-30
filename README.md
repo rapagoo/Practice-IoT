@@ -9,7 +9,7 @@ Arduino와 STM32에 센서·액추에이터를 붙이고, 블루투스(HC-06)와
 - 환경: Arduino IDE, STM32CubeIDE, PlatformIO
 - 메시지 형식: 로그인 `[ID:PW]`, 이후 `[받는ID]명령@값` (예: `[HSR_SQL]SENSOR@조도@온도@습도`)
 
-> KCCI 수업 실습을 따라 작성한 코드가 바탕입니다. Wi-Fi 이름과 비밀번호는 `YOUR_SSID` / `YOUR_PASSWORD`로 바꿔 두었습니다. 수업용 IoT 서버(강사 배포 코드)와 Arduino 외부 라이브러리는 넣지 않았습니다.
+> KCCI 수업 실습을 따라 작성한 코드가 바탕입니다. Wi-Fi 이름과 비밀번호는 `YOUR_SSID` / `YOUR_PASSWORD`로 바꿔 두었습니다. Arduino 외부 라이브러리는 넣지 않았습니다. 강사 배포 코드는 `reference/`에 따로 두었고, IoT 서버는 [Practice-Linux](https://github.com/rapagoo/Practice-Linux)의 `reference/iot_socket`에 있습니다.
 
 ## 실습 목록
 
@@ -44,6 +44,12 @@ STM32 프로젝트는 직접 작성한 파일(`main.c`, `clcd.c`, `dht.c`, `esp.
 | `..._bt_i2clcd_cds_var_db` | CDS·가변저항을 ADC DMA로 읽어 DB 저장용 메시지로 전송 |
 | `nucleo_f411re_uart2_printf_uart6_wifi` | ESP8266 AT 명령으로 AP 접속 → TCP 서버 로그인 |
 | `..._wifi_clcd_dht11_tim4pwm1_servo_tim3rgbLed` | Wi-Fi + LCD + DHT11 + 서보 + RGB LED 종합 |
+
+### reference: 강사 제공 코드
+
+| 폴더 | 내용 |
+|---|---|
+| [reference/maria_db_web](reference/maria_db_web) | MariaDB `iotdb.sensor` 테이블을 읽어 표(`sensorTable.php`)와 Google Charts 선 그래프(`sensorGraph.php`)로 보여 주는 PHP 페이지. DB 비밀번호는 `YOUR_DB_PASSWORD`로 바꿔 두었습니다 |
 
 ## 배운 점
 
